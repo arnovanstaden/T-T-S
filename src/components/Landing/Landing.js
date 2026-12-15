@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Img from "gatsby-image";
+import { GatsbyImage } from "gatsby-plugin-image";
 import { useMediaQuery } from "react-responsive";
 import Fade from "react-reveal/Fade"
 import Roll from "react-reveal/Roll"
@@ -8,11 +8,10 @@ import Roll from "react-reveal/Roll"
 import LandingAnimation from "../LandingAnimation/LandingAnimation";
 
 // Styles, Images
-import styles from "./landing.module.scss";
+import * as styles from "./landing.module.scss";
 
 const Landing = (props) => {
     const [loaded, setLoaded] = useState(false);
-    console.log(loaded)
 
     const isSmallerScreen = useMediaQuery({
         query: '(max-width: 768px)'
@@ -47,7 +46,7 @@ const Landing = (props) => {
         <div className={styles.landing}>
             <Roll left>
                 <div className={styles.image}>
-                    <Img loading="eager" onLoad={props.hideLoader ? () => props.hideLoader() : null} fluid={props.image} className={styles.imageWrapper} style={imageWrapperStyles} imgStyle={imageStyles} />
+                    <GatsbyImage loading="eager" onLoad={props.hideLoader ? () => props.hideLoader() : null} image={props.image} className={styles.imageWrapper} style={imageWrapperStyles} imgStyle={imageStyles} />
                     <div className={styles.imageCircle}></div>
                 </div>
             </Roll>

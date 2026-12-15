@@ -6,7 +6,7 @@ import Layout from "../components/Layout/Layout";
 import SectionHeading from "../components/Section/SectionHeading";
 
 // Styles
-import styles from "./styles/404.module.scss";
+import * as styles from "./styles/404.module.scss";
 
 const NotFoundPage = () => {
   return (

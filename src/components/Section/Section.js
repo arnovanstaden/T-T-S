@@ -5,7 +5,7 @@ import classNames from "classnames";
 import SectionHeading from "./SectionHeading"
 
 // Styles, Images
-import styles from "./section.module.scss";
+import * as styles from "./section.module.scss";
 
 const Section = (props) => {
 

@@ -3,7 +3,7 @@ import classNames from "classnames";
 import Zoom from "react-reveal/Zoom"
 
 // Styles, Images
-import styles from "./section.module.scss";
+import * as styles from "./section.module.scss";
 import headingImage from "../../assets/images/icons/heading.svg"
 
 const SectionHeading = (props) => {

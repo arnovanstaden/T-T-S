@@ -3,7 +3,7 @@ import { Link } from "gatsby";
 import classNames from "classnames";
 
 // Styles, Images
-import styles from "./footer.module.scss";
+import * as styles from "./footer.module.scss";
 import FooterLogo from "../../assets/images/logos/full-logo-white.svg";
 
 const Footer = (props) => {

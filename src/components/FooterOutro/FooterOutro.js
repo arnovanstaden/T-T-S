@@ -4,13 +4,13 @@ import classNames from "classnames";
 import Slide from "react-reveal/Slide";
 
 // Styles
-import styles from "./footer-outro.module.scss";
+import * as styles from "./footer-outro.module.scss";
 
 const FooterOutro = (props) => {
 
     const footerQuoteClass = classNames(
         styles.footerQuote,
-        props.quote ? styles.quote : styles.default
+        props.quote ? styles.quote : styles.action
     )
 
     const MovingCircles = () => {

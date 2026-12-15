@@ -1,7 +1,7 @@
 import React from 'react';
 import Fade from "react-reveal/Fade"
 
-import styles from "./landing-animation.module.scss"
+import * as styles from "./landing-animation.module.scss";
 
 const LandingAnimation = () => {
     return (

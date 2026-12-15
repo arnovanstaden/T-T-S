@@ -6,7 +6,7 @@ import Layout from "../components/Layout/Layout";
 import Section from "../components/Section/Section";
 
 // Styles
-import styles from "./styles/contact.module.scss"
+import * as styles from "./styles/contact.module.scss";
 
 
 const contact = () => {

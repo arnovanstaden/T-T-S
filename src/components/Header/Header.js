@@ -4,7 +4,7 @@ import Rotate from "react-reveal/Rotate";
 import classNames from "classnames";
 
 // Styles, Images
-import styles from "./header.module.scss";
+import * as styles from "./header.module.scss";
 import Logo from "../../assets/images/logos/logo.svg";
 
 

@@ -3,7 +3,7 @@ import Flip from "react-reveal/Flip";
 
 
 // Styles, Images
-import styles from "./selling-points.module.scss";
+import * as styles from "./selling-points.module.scss";
 import Logo from "../../assets/images/logos/logo.svg"
 
 
