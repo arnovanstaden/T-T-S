@@ -40,13 +40,13 @@ const Landing = (props) => {
 
     useEffect(() => {
         setLoaded(true)
-    })
+    }, [])
 
     return (
         <div className={styles.landing}>
             <Roll left>
                 <div className={styles.image}>
-                    <GatsbyImage loading="eager" onLoad={props.hideLoader ? () => props.hideLoader() : null} image={props.image} className={styles.imageWrapper} style={imageWrapperStyles} imgStyle={imageStyles} />
+                    <GatsbyImage loading="eager" onLoad={props.hideLoader ? () => props.hideLoader() : null} image={props.image} style={imageWrapperStyles} imgStyle={imageStyles} />
                     <div className={styles.imageCircle}></div>
                 </div>
             </Roll>

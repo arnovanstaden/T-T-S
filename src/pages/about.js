@@ -44,7 +44,7 @@ const about = ({ data }) => {
 
       <Section>
         <div className={styles.middle}>
-          <div className={styles.difference}>
+          <div>
             <SectionHeading heading={<h1>The TTS <span>Difference</span></h1>} />
             <Fade up>
 
@@ -84,7 +84,7 @@ const about = ({ data }) => {
               </div>
             </Roll>
           </div>
-          <div className={styles.difference}>
+          <div>
             <SectionHeading heading={<h1>Finding a <span>“Why”</span></h1>} />
             <Fade up>
               <p>TTS’s homegrown skills development solutions are firmly opposed to the headcount approach that characterises many similar initiatives. By contrast, our solutions aim to facilitate a process whereby each learner finds his/her ‘why’. It is our belief that purpose-driven initiatives, which aim to uncover in each learner their reason for being, stand a far greater chance of success and longevity. For some learners, the solution will be employment whereas for others it will be entrepreneurship. In either case, learners will be equipped with both the hard and soft skills necessary to survive and thrive within their communities. </p>

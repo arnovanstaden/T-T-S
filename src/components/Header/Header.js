@@ -70,7 +70,20 @@ const Header = () => {
           </Link>
         </div>
         {navOpen ? <MobileNav /> : null}
-        <div className={buttonClasses} onClick={() => toggleNavHandler()}>
+        <div
+          className={buttonClasses}
+          role="button"
+          tabIndex={0}
+          aria-label="Toggle navigation menu"
+          aria-expanded={navOpen}
+          onClick={() => toggleNavHandler()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault()
+              toggleNavHandler()
+            }
+          }}
+        >
           <div></div>
           <div></div>
           <div></div>

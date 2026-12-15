@@ -3,7 +3,6 @@ import Slide from "react-reveal/Slide";
 
 // Components
 import Layout from "../components/Layout/Layout";
-import Section from "../components/Section/Section";
 
 // Styles
 import * as styles from "./styles/contact.module.scss";
@@ -51,17 +50,17 @@ const contact = () => {
                                 <div className={styles.social}>
                                     <ul>
                                         <li>
-                                            <a href="">
+                                            <a href="" aria-label="LinkedIn">
                                                 <i className="icon-linkedin"></i>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="">
+                                            <a href="" aria-label="Facebook">
                                                 <i className="icon-facebook"></i>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="">
+                                            <a href="" aria-label="Instagram">
                                                 <i className="icon-instagram"></i>
                                             </a>
                                         </li>
