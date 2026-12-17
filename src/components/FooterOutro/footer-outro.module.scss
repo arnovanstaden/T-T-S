@@ -1,4 +1,4 @@
-@import "../../global.scss";
+@use "../../global.scss" as *;
 
 
 .footer-quote {
@@ -16,7 +16,7 @@
         position: relative;
     }
 
-    &.default {
+    &.action {
         h1 {
             color: $light-blue;
             margin: 0;

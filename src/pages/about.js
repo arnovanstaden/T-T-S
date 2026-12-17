@@ -1,5 +1,6 @@
 import React from 'react';
-import Img from "gatsby-image";
+import { graphql } from "gatsby";
+import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import Fade from "react-reveal/Fade";
 import Roll from "react-reveal/Roll";
 import Rotate from "react-reveal/Rotate";
@@ -13,7 +14,7 @@ import FooterOutro from "../components/FooterOutro/FooterOutro";
 import SectionHeading from "../components/Section/SectionHeading";
 
 // Styles
-import styles from "./styles/about.module.scss"
+import * as styles from "./styles/about.module.scss";
 
 const about = ({ data }) => {
   return (
@@ -25,7 +26,7 @@ const about = ({ data }) => {
       }}
 
     >
-      <Landing image={data.landingImage.childImageSharp.fluid}>
+      <Landing image={getImage(data.landingImage)}>
         <h1><span>About</span> TTS</h1>
         <p>As with all <span>education</span>, the key to a successful learnership lies not in the educational event or process itself, but rather in the opportunity offered to the learners to apply their learning.</p>
         <p><span>TTS aims to upskill and integrate South African youth</span> into the world of work, by leveraging the Skills Development and Corporate Social Investment components of the B-BBEE Act. </p>
@@ -43,7 +44,7 @@ const about = ({ data }) => {
 
       <Section>
         <div className={styles.middle}>
-          <div className={styles.difference}>
+          <div>
             <SectionHeading heading={<h1>The TTS <span>Difference</span></h1>} />
             <Fade up>
 
@@ -56,37 +57,34 @@ const about = ({ data }) => {
             <Roll left>
               <div className={styles.imageColumn}>
                 <div className={styles.smallCircle}></div>
-                <Img
-                  fluid={data.middleImage2.childImageSharp.fluid}
+                <GatsbyImage
+                  image={getImage(data.middleImage2)}
                   style={{
                     width: "90%",
-                  }}
-                  imgStyle={{ objectFit: "contain" }} />
+                  }} objectFit="contain" />
               </div>
             </Roll>
             <Rotate>
               <div className={styles.textColumn}>
-                <Img
-                  fluid={data.middleImage.childImageSharp.fluid}
+                <GatsbyImage
+                  image={getImage(data.middleImage)}
                   style={{
                     width: "80%",
-                  }}
-                  imgStyle={{ objectFit: "contain" }} />
+                  }} objectFit="contain" />
               </div>
             </Rotate>
             <Roll right>
               <div className={styles.imageColumn}>
-                <Img
-                  fluid={data.middleImage1.childImageSharp.fluid}
+                <GatsbyImage
+                  image={getImage(data.middleImage1)}
                   style={{
                     width: "90%",
-                  }}
-                  imgStyle={{ objectFit: "contain" }} />
+                  }} objectFit="contain" />
                 <div className={styles.smallCircle}></div>
               </div>
             </Roll>
           </div>
-          <div className={styles.difference}>
+          <div>
             <SectionHeading heading={<h1>Finding a <span>“Why”</span></h1>} />
             <Fade up>
               <p>TTS’s homegrown skills development solutions are firmly opposed to the headcount approach that characterises many similar initiatives. By contrast, our solutions aim to facilitate a process whereby each learner finds his/her ‘why’. It is our belief that purpose-driven initiatives, which aim to uncover in each learner their reason for being, stand a far greater chance of success and longevity. For some learners, the solution will be employment whereas for others it will be entrepreneurship. In either case, learners will be equipped with both the hard and soft skills necessary to survive and thrive within their communities. </p>
@@ -106,13 +104,12 @@ const about = ({ data }) => {
           <div className={styles.partner}>
             <Roll left>
               <div className={styles.image}>
-                <Img
-                  fluid={data.africaneurImage.childImageSharp.fluid}
+                <GatsbyImage
+                  image={getImage(data.africaneurImage)}
                   style={{
                     height: "90%",
                     width: "90%",
-                  }}
-                  imgStyle={{ objectFit: "contain" }} />
+                  }} objectFit="contain" />
               </div>
             </Roll>
             <Fade right>
@@ -131,13 +128,12 @@ const about = ({ data }) => {
             </Fade>
             <Roll right>
               <div className={styles.image}>
-                <Img
-                  fluid={data.asanteImage.childImageSharp.fluid}
+                <GatsbyImage
+                  image={getImage(data.asanteImage)}
                   style={{
                     height: "90%",
                     width: "90%",
-                  }}
-                  imgStyle={{ objectFit: "contain" }} />
+                  }} objectFit="contain" />
               </div>
             </Roll>
           </div>
@@ -162,86 +158,32 @@ export const data = graphql`
   query {
     landingImage: file(relativePath: { eq: "landing/about.png" }) {
       childImageSharp {
-        fluid(maxWidth: 700)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED)
       }
     }
     africaneurImage: file(relativePath: { eq: "pages/about/africaneur.png" }) {
       childImageSharp {
-        fluid(maxWidth: 400, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
     asanteImage: file(relativePath: { eq: "pages/about/asante.png" }) {
       childImageSharp {
-        fluid(maxWidth: 500, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
     middleImage: file(relativePath: { eq: "pages/about/middle.png" }) {
       childImageSharp {
-        fluid(maxWidth: 500, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
     middleImage1: file(relativePath: { eq: "pages/about/middle1.png" }) {
       childImageSharp {
-        fluid(maxWidth: 300, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
     middleImage2: file(relativePath: { eq: "pages/about/middle2.png" }) {
       childImageSharp {
-        fluid(maxWidth: 300, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
   }

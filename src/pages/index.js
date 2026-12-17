@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link } from "gatsby";
-import Img from "gatsby-image";
+import { Link, graphql } from "gatsby";
+import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import { useMediaQuery } from "react-responsive";
 import Fade from "react-reveal/Fade";
 import Roll from "react-reveal/Roll";
@@ -17,7 +17,7 @@ import FooterOutro from "../components/FooterOutro/FooterOutro";
 import Loader from "../components/Loader/Loader";
 
 // Styles
-import styles from "./styles/index.module.scss"
+import * as styles from "./styles/index.module.scss";
 
 
 const IndexPage = ({ data, text }) => {
@@ -41,9 +41,9 @@ const IndexPage = ({ data, text }) => {
   const isSmallerScreen = useMediaQuery({ query: '(max-width: 768px)' });
   let solutionsImage;
   if (isSmallerScreen) {
-    solutionsImage = data.solutionsImageMobile.childImageSharp.fluid
+    solutionsImage = getImage(data.solutionsImageMobile)
   } else {
-    solutionsImage = data.solutionsImage.childImageSharp.fluid
+    solutionsImage = getImage(data.solutionsImage)
   }
 
 
@@ -58,7 +58,7 @@ const IndexPage = ({ data, text }) => {
 
     >
       {showLoader ? <Loader /> : null}
-      <Landing image={data.landingImage.childImageSharp.fluid} hideLoader={hideLoader}>
+      <Landing image={getImage(data.landingImage)} hideLoader={hideLoader}>
         <div className={styles.landing}>
           <h1>Together <span>Through</span> Skills</h1>
           <Fade right cascade delay={1000}>
@@ -100,7 +100,7 @@ const IndexPage = ({ data, text }) => {
           </Fade>
           <Roll right>
             <div className={styles.image}>
-              <Img fluid={data.aboutImage.childImageSharp.fluid} style={wrapperStyles} imgStyle={imageStyles} />
+              <GatsbyImage image={getImage(data.aboutImage)} style={wrapperStyles} imgStyle={imageStyles} />
             </div>
           </Roll>
         </div>
@@ -110,7 +110,7 @@ const IndexPage = ({ data, text }) => {
         <div className={`${styles.grid} ${styles.solutionGrid}`}>
           <Roll left>
             <div className={styles.image}>
-              <Img fluid={solutionsImage} style={wrapperStyles} imgStyle={imageStyles} />
+              <GatsbyImage image={solutionsImage} style={wrapperStyles} imgStyle={imageStyles} />
             </div>
           </Roll>
           <Fade right>
@@ -150,7 +150,7 @@ const IndexPage = ({ data, text }) => {
           </Fade>
           <Roll up>
             <div className={styles.image}>
-              <Img fluid={data.projectsImage.childImageSharp.fluid} style={wrapperStyles} imgStyle={imageStyles} />
+              <GatsbyImage image={getImage(data.projectsImage)} style={wrapperStyles} imgStyle={imageStyles} />
             </div>
           </Roll>
           <Fade right>
@@ -185,72 +185,27 @@ export const data = graphql`
   query {
     landingImage: file(relativePath: { eq: "landing/home.png" }) {
       childImageSharp {
-        fluid(maxWidth: 700)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED)
       }
     }
     aboutImage: file(relativePath: { eq: "pages/home/about.png" }) {
       childImageSharp {
-        fluid(maxWidth: 500, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
     solutionsImage: file(relativePath: { eq: "pages/home/solutions.png" }) {
       childImageSharp {
-        fluid(maxWidth: 500, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
     solutionsImageMobile: file(relativePath: { eq: "pages/home/solutions-mobile.png" }) {
       childImageSharp {
-        fluid(maxWidth: 500, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
     projectsImage: file(relativePath: { eq: "pages/home/projects.png" }) {
       childImageSharp {
-        fluid(maxWidth: 500, quality: 80)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 80)
       }
     }
   }

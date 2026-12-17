@@ -14,7 +14,6 @@ import "../assets/fonts/icons/icons.css";
 
 const Layout = ({ children, location }) => {
     const footerBackgroundPages = ["/", "/about", "/solutions", "/projects"]
-    console.log(location)
     return (
         <>
             <Header />

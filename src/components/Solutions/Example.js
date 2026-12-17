@@ -1,10 +1,10 @@
 import React from 'react';
-import Img from "gatsby-image";
+import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import { graphql, useStaticQuery } from "gatsby";
 import { useMediaQuery } from "react-responsive";
 
 // Styles, Images
-import styles from "./example.module.scss";
+import * as styles from "./example.module.scss";
 
 
 const Example = () => {
@@ -12,30 +12,12 @@ const Example = () => {
         query {
         exampleImage: file(relativePath: { eq: "pages/solutions/example.jpg" }) {
             childImageSharp {
-                fluid(maxWidth: 1000, quality: 100)  {
-                aspectRatio
-                base64
-                sizes
-                src
-                srcSet
-                srcWebp
-                ...GatsbyImageSharpFluid
-                ...GatsbyImageSharpFluid_withWebp
-                }
+                gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 100)
             }
             }
         exampleImageMobile: file(relativePath: { eq: "pages/solutions/example-mobile.png" }) {
             childImageSharp {
-                fluid(maxWidth: 768, quality: 100)  {
-                aspectRatio
-                base64
-                sizes
-                src
-                srcSet
-                srcWebp
-                ...GatsbyImageSharpFluid
-                ...GatsbyImageSharpFluid_withWebp
-                }
+                gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, quality: 100)
             }
             }
         }
@@ -48,25 +30,21 @@ const Example = () => {
 
         if (isTablet) {
             return (
-                <Img
-                    fluid={data.exampleImageMobile.childImageSharp.fluid
-                    }
+                <GatsbyImage
+                    image={getImage(data.exampleImageMobile)}
                     style={{
                         height: isMobile ? "100%" : "75%",
                         width: isMobile ? "100%" : "75%",
-                    }}
-                    imgStyle={{ objectFit: "contain" }} />
+                    }} objectFit="contain" />
             )
         } else {
             return (
-                <Img
-                    fluid={data.exampleImage.childImageSharp.fluid
-                    }
+                <GatsbyImage
+                    image={getImage(data.exampleImage)}
                     style={{
                         height: "90%",
                         width: "90%",
-                    }}
-                    imgStyle={{ objectFit: "contain" }} />
+                    }} objectFit="contain" />
             )
 
         }

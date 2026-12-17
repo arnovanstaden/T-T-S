@@ -1,4 +1,6 @@
 import React from 'react';
+import { graphql } from "gatsby";
+import { getImage } from "gatsby-plugin-image";
 import Fade from "react-reveal/Fade";
 import Flip from "react-reveal/Flip";
 import LightSpeed from "react-reveal/LightSpeed";
@@ -13,7 +15,7 @@ import Example from "../components/Solutions/Example";
 import SellingPoints from "../components/Solutions/SellingPoints";
 
 // Styles
-import styles from "./styles/solutions.module.scss"
+import * as styles from "./styles/solutions.module.scss";
 
 const solutions = ({ data }) => {
   return (
@@ -25,7 +27,7 @@ const solutions = ({ data }) => {
       }}
 
     >
-      <Landing image={data.landingImage.childImageSharp.fluid}>
+      <Landing image={getImage(data.landingImage)}>
         <h1>Our <span>Solutions</span></h1>
         <p> Whether the <span>solution</span> lies in </p>
         <ul>
@@ -215,16 +217,7 @@ export const data = graphql`
   query {
     landingImage: file(relativePath: { eq: "landing/solutions.png" }) {
       childImageSharp {
-        fluid(maxWidth: 700)  {
-          aspectRatio
-          base64
-          sizes
-          src
-          srcSet
-          srcWebp
-          ...GatsbyImageSharpFluid
-          ...GatsbyImageSharpFluid_withWebp
-        }
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED)
       }
     }
   }

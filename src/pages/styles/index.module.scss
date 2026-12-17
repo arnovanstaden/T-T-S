@@ -1,4 +1,4 @@
-@import "../../global.scss";
+@use "../../global.scss" as *;
 
 .landing {
     .landing-links {
@@ -221,10 +221,6 @@
                 }
             }
 
-        }
-
-        &.solutions-grid {
-            flex-direction: column-reverse;
         }
     }
 

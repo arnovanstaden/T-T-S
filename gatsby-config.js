@@ -1,13 +1,21 @@
 module.exports = {
+  trailingSlash: `never`,
   plugins: [
-    `gatsby-plugin-sass`,
+    {
+      // gatsby-plugin-sass still uses Sass's legacy JS API; silence its notice
+      resolve: `gatsby-plugin-sass`,
+      options: {
+        sassOptions: {
+          silenceDeprecations: [`legacy-js-api`],
+        },
+      },
+    },
     `gatsby-plugin-react-helmet`,
-    `gatsby-plugin-transition-link`,
+    `gatsby-plugin-image`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     `gatsby-transformer-json`,
     `gatsby-plugin-sitemap`,
-    `gatsby-plugin-remove-trailing-slashes`,
     {
       resolve: `gatsby-plugin-layout`,
       options: {
