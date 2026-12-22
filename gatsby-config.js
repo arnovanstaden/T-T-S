@@ -1,5 +1,5 @@
 module.exports = {
-  trailingSlash: `never`,
+  trailingSlash: `always`,
   plugins: [
     {
       // gatsby-plugin-sass still uses Sass's legacy JS API; silence its notice

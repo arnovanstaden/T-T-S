@@ -20,7 +20,7 @@ const Layout = ({ children, location }) => {
             <Transition location={location}>
                 {children}
             </Transition>
-            <Footer background={footerBackgroundPages.includes(location.pathname) ? true : false} />
+            <Footer background={footerBackgroundPages.includes(location.pathname.replace(/(.)\/$/, "$1")) ? true : false} />
         </>
     )
 }
