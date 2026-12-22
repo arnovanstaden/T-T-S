@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Slide from "react-reveal/Slide";
 
 // Components
@@ -9,6 +9,34 @@ import * as styles from "./styles/contact.module.scss";
 
 
 const contact = () => {
+    // idle | sending | sent | error
+    const [status, setStatus] = useState("idle");
+
+    // Without JavaScript the form posts normally and contact.php redirects back with ?sent=1 / ?error=1
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("sent")) setStatus("sent");
+        else if (params.get("error")) setStatus("error");
+    }, []);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        setStatus("sending");
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: { Accept: "application/json" },
+            });
+            if (!response.ok) throw new Error("Request failed");
+            form.reset();
+            setStatus("sent");
+        } catch (err) {
+            setStatus("error");
+        }
+    };
+
     return (
         <Layout
             pageMeta={{
@@ -70,21 +98,31 @@ const contact = () => {
                         </Slide>
                         <Slide right>
                             <div className={styles.form}>
-                                <form data-netlify="true" name="contact" method="post">
-                                    <input type="hidden" name="contact" value="contact" />
+                                <form name="contact" method="post" action="/contact.php" onSubmit={handleSubmit}>
+                                    {/* Honeypot: hidden from people, bots fill it in */}
+                                    <div className={styles.honeypot} aria-hidden="true">
+                                        <label htmlFor="website">Leave this field empty</label>
+                                        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+                                    </div>
                                     <div className={styles.formGroup}>
                                         <label htmlFor="Name">Your Name</label>
-                                        <input type="text" name="Name" />
+                                        <input type="text" id="Name" name="Name" required maxLength={200} />
                                     </div>
                                     <div className={styles.formGroup}>
                                         <label htmlFor="Email">Your Email</label>
-                                        <input type="email" name="Email" />
+                                        <input type="email" id="Email" name="Email" required maxLength={200} />
                                     </div>
                                     <div className={styles.formGroup}>
                                         <label htmlFor="Message">Your Message</label>
-                                        <textarea name="Message"></textarea>
+                                        <textarea id="Message" name="Message" required maxLength={5000}></textarea>
                                     </div>
-                                    <button type="submit">Send</button>
+                                    <div className={styles.status} role="status" aria-live="polite">
+                                        {status === "sent" && <p>Thank you! Your message has been sent and we'll be in touch soon.</p>}
+                                        {status === "error" && <p className={styles.statusError}>Sorry, something went wrong. Please try again or email us at info@t-t-s.co.za.</p>}
+                                    </div>
+                                    <button type="submit" disabled={status === "sending"}>
+                                        {status === "sending" ? "Sending..." : "Send"}
+                                    </button>
                                 </form>
                             </div>
                         </Slide>

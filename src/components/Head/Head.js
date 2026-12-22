@@ -6,12 +6,16 @@ import { Helmet } from "react-helmet";
 const Head = ({ pageMeta }) => {
     let currentYear = new Date().getFullYear();
 
+    // Static hosting (Apache) serves pages as /about/, so canonical URLs end with a slash
+    const canonicalPath = pageMeta.canonical && pageMeta.canonical.toLowerCase().replace(/\/?$/, "/");
+    const pageUrl = canonicalPath && `https://www.t-t-s.co.za${canonicalPath}`;
+
     return (
         <Helmet htmlAttributes={{ "lang": "en" }}>
 
             <title>{pageMeta.title}</title>
             <meta name="description" content={pageMeta.description} />
-            <link rel="canonical" href={pageMeta.canonical && `https://www.t-t-s.co.za${pageMeta.canonical.toLowerCase()}`} />
+            <link rel="canonical" href={pageUrl} />
             <meta name="robots" content={pageMeta.robots ? pageMeta.robots : "index, follow"} />
 
             <meta name="author" content="Webdacity" />
@@ -23,7 +27,7 @@ const Head = ({ pageMeta }) => {
             <meta property="og:title" content={pageMeta.title} />
             <meta property="og:description" content={pageMeta.description} />
             <meta property="og:type" content="Website" />
-            <meta property="og:url" content={pageMeta.canonical && `https://www.t-t-s.co.za${pageMeta.canonical.toLowerCase()}`} />
+            <meta property="og:url" content={pageUrl} />
             <meta property="og:image" content="https://www.t-t-s.co.za/social.png" />
             <meta property="og:image:type" content="image/png" />
             <meta property="og:image:width" content="500" />

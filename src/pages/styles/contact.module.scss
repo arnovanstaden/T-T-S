@@ -142,6 +142,27 @@
 
                 }
 
+                .honeypot {
+                    position: absolute;
+                    left: -9999px;
+                    height: 0;
+                    overflow: hidden;
+                }
+
+                .status {
+                    color: $white;
+                    font-size: 0.9rem;
+                    clear: both;
+
+                    p {
+                        margin: 0.5rem 0 0;
+                    }
+
+                    .status-error {
+                        font-weight: bold;
+                    }
+                }
+
                 button {
                     float: right;
                     border-radius: 1rem;
@@ -155,7 +176,12 @@
                     cursor: pointer;
                     transition: 0.3s ease-in-out;
 
-                    &:hover {
+                    &:disabled {
+                        opacity: 0.6;
+                        cursor: default;
+                    }
+
+                    &:hover:not(:disabled) {
                         background-color: white;
                         color: $light-blue;
                     }
